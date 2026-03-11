@@ -1,97 +1,91 @@
+# ♻️ Eco-Points, 💈 Barber Points & 🐶 PetCare Scheduler
 
-# ♻️ Eco-Points & 💈 Barber Points Tracker (Java OOP Project)
+### Java OOP Console Applications
 
-This project demonstrates **Object-Oriented Programming (OOP) concepts in Java** through the development of a simple console-based management system.
+![Java](https://img.shields.io/badge/Java-17%2B-orange)
+![OOP](https://img.shields.io/badge/Concepts-OOP-blue)
+![Collections](https://img.shields.io/badge/Java-Collections-green)
+![File IO](https://img.shields.io/badge/FileIO-Serialization-yellow)
+![Status](https://img.shields.io/badge/Project-Learning%20Portfolio-success)
 
-The repository contains **two versions of the same logical system**:
+This repository contains **multiple Java console applications designed to practice Object-Oriented Programming concepts and software design**.
 
-1. **Eco-Points Recycling Tracker** – tracks recycling activity for households.
-2. **Barber Points Services Tracker** – an adapted version that tracks services in a barber shop and rewards loyalty points.
+The projects demonstrate how similar architectures can be reused across different domains such as:
 
-The second system was built by **refactoring and adapting the first system's architecture**, demonstrating how the same programming logic can be reused for different domains.
+* Recycling tracking
+* Loyalty systems
+* Pet appointment scheduling
 
 ---
 
-# 📚 Project Purpose
+# 📚 Learning Objectives
 
-This project was developed as a **learning exercise to practice core Java programming concepts**, including:
+These projects were developed to practice key **Java programming skills**, including:
 
 * Object-Oriented Programming (OOP)
 * Classes and objects
 * Encapsulation
-* Lists and collections
-* HashMaps
-* File persistence using serialization
+* Inheritance and polymorphism
 * Exception handling
+* Collections framework
+* File persistence
 * Console-based user interaction
-* Basic reporting and data aggregation
+* Control structures (if, switch, loops)
+* Input validation
+* Report generation
 
 ---
 
-# ♻️ System 1: Eco-Points Recycling Tracker
+# 🧩 Projects Included
 
-The **Eco-Points Recycling Tracker** allows households to log recycling events and earn eco-points based on the amount of recycled materials.
+| Project                           | Description                                    |
+| --------------------------------- | ---------------------------------------------- |
+| ♻️ Eco-Points Recycling Tracker   | Tracks recycling activity for households       |
+| 💈 Barber Points Services Tracker | Loyalty points system for barber shop services |
+| 🐶 PetCare Scheduler              | Appointment scheduling system for pets         |
+
+---
+
+# ♻️ Project 1 — Eco-Points Recycling Tracker
+
+A console application that tracks **recycling activities for households**.
+
+Users can log recycling events and earn eco-points based on the amount of recycled material.
+
+---
 
 ## Features
 
-* Register households
-* Log recycling events
-* Track recycling materials and weight
-* Calculate eco-points
-* Display recycling history
-* Generate community reports
-* Save and load data from file
+✔ Register households
+✔ Log recycling events
+✔ Track recycled materials and weight
+✔ Calculate eco-points
+✔ Display recycling history
+✔ Generate community reports
+✔ Persist data using serialization
 
-## Example Workflow
+---
 
-```
-1. Register Household
-2. Log Recycling Event
-3. Display Households
-4. Display Household Recycling Events
-5. Generate Reports
-6. Save and Exit
-```
+## Example Recycling Event
 
-### Example Event
-
-```
+```text
+Household: H001
 Material: Plastic
-Weight: 2.5 kg
-Eco Points Earned: 25
+Weight: 3 kg
+Eco Points Earned: 30
 ```
 
-### Reports
+---
 
-The system can calculate:
+# 💈 Project 2 — Barber Points Services Tracker
 
-* Household with highest eco-points
-* Total community recycling weight
+A **refactored version** of the recycling tracker adapted into a **barber shop loyalty system**.
+
+Instead of recycling materials, the system tracks **barber services performed for clients** and awards loyalty points.
 
 ---
 
-# 💈 System 2: Barber Points Services Tracker
-
-The **Barber Points Services Tracker** is a **refactored version of the recycling system** adapted to simulate a loyalty system for a barber shop.
-
-Instead of recycling materials, the system tracks **barber services performed for clients**.
-
-Clients earn **barber points** for each service they receive.
-
----
-
-## Features
-
-* Register clients
-* Log barber services
-* Track service history
-* Calculate loyalty points
-* Generate reports
-* Save and load client data
-
----
-
-## Services Available
+## Services
 
 | Service  | Points |
 | -------- | ------ |
@@ -101,22 +95,10 @@ Clients earn **barber points** for each service they receive.
 
 ---
 
-## Example Workflow
-
-```
-1. Register Client
-2. Log Service Event
-3. Display Clients
-4. Display Client Service History
-5. Generate Reports
-6. Save and Exit
-```
-
----
-
 ## Example Service Event
 
-```
+```text
+Client: C001
 Service: Haircut
 Quantity: 2
 Points Earned: 20
@@ -124,180 +106,326 @@ Points Earned: 20
 
 ---
 
-# 🧠 Key Programming Concepts Used
+## Example Reports
+
+The system can generate:
+
+* Client with the highest loyalty points
+* Total services performed
+* Total points accumulated
+* Most requested service
+
+---
+
+# 🐶 Project 3 — PetCare Scheduler (Graded Assignment)
+
+The **PetCare Scheduler** is a console-based appointment management system for pets.
+
+This project was developed as a **graded assignment** to demonstrate mastery of core Java programming concepts.
+
+---
+
+## Assignment Evaluation
+
+| Property      | Value             |
+| ------------- | ----------------- |
+| Type          | Graded assignment |
+| Passing grade | 70%               |
+| Attempts      | Unlimited         |
+| Time limit    | None              |
+
+---
+
+# 🐾 System Overview
+
+The system allows users to **register pets and schedule appointments** for veterinary care, grooming, or vaccinations.
+
+---
+
+# 🏗️ System Architecture
+
+```mermaid
+classDiagram
+
+class Pet {
+String petId
+String name
+String species
+int age
+String ownerName
+String contactInfo
+LocalDate registrationDate
+List<Appointment> appointments
+}
+
+class Appointment {
+String type
+LocalDateTime dateTime
+String notes
+}
+
+class PetCareScheduler {
+Map<String, Pet> pets
+registerPet()
+scheduleAppointment()
+displayRecords()
+generateReports()
+}
+
+Pet "1" --> "*" Appointment
+PetCareScheduler --> Pet
+```
+
+---
+
+# 🐶 Pet Class
+
+Each pet profile contains:
+
+* Unique Pet ID
+* Name
+* Species or Breed
+* Age
+* Owner Name
+* Contact Information
+* Registration Date
+* List of appointments
+
+Appointments are stored using a **collection object**.
+
+---
+
+# 📅 Appointment Class
+
+Each appointment includes:
+
+* Appointment type
+
+  * Vet visit
+  * Vaccination
+  * Grooming
+* Date and time
+* Optional notes
+
+---
+
+# ⚙️ Application Features
+
+### Register Pet
+
+Create a new pet profile including:
+
+* Unique Pet ID
+* Name
+* Species/Breed
+* Age
+* Owner information
+* Registration date
+
+Duplicate IDs are handled and validated.
+
+---
+
+### Schedule Appointment
+
+Users can schedule appointments for pets including:
+
+* Appointment type
+* Date and time
+* Notes
+
+Appointments are added to the pet's appointment list.
+
+---
+
+### Display Records
+
+The system can display:
+
+* All registered pets
+* All appointments for a specific pet
+* Upcoming appointments
+* Past appointment history
+
+---
+
+### Generate Reports
+
+Reports include:
+
+* Pets with appointments in the next week
+* Pets overdue for veterinary visits
+
+Example:
+
+```text
+Pets overdue for vet visit:
+- Bella
+- Max
+```
+
+---
+
+### Data Persistence
+
+Pet and appointment data are stored using **Java File I/O**, ensuring data persists between program executions.
+
+---
+
+# 🧠 Java Concepts Demonstrated
+
+These projects demonstrate multiple **Java programming fundamentals**.
+
+---
 
 ## Object-Oriented Programming
 
-The project uses multiple classes to represent system entities.
+Classes and objects represent system entities.
 
-```
+```java
+Pet
+Appointment
 Cliente
 ServiceEvents
-BarberPointsServicesTracker
-```
-
-Each class encapsulates data and behaviors related to that entity.
-
----
-
-## Collections
-
-### HashMap
-
-Used to store and retrieve clients efficiently.
-
-```
-Map<String, Cliente>
-```
-
-### ArrayList
-
-Used to store service events per client.
-
-```
-List<ServiceEvents>
 ```
 
 ---
 
-## File Persistence
+## Collections Framework
 
-Data is saved using **Java serialization**.
+Used for efficient data storage and retrieval.
 
+| Collection | Usage                        |
+| ---------- | ---------------------------- |
+| ArrayList  | Store events or appointments |
+| HashMap    | Store pets or clients        |
+| HashSet    | Avoid duplicate values       |
+
+---
+
+## Control Structures
+
+Used to control application logic.
+
+Examples:
+
+```java
+if
+switch
+for
+while
+do-while
 ```
-ObjectOutputStream
-ObjectInputStream
-```
-
-This allows the system to persist client data between executions.
 
 ---
 
 ## Exception Handling
 
-User inputs are validated using `try-catch` blocks to prevent runtime errors.
+Applications use `try-catch-finally` blocks to handle invalid inputs and runtime errors.
 
 Example:
 
-```
+```java
 try {
-    Integer.parseInt(input);
+ Integer.parseInt(input);
 } catch (NumberFormatException e) {
-    System.out.println("Invalid input");
+ System.out.println("Invalid number");
 }
 ```
 
 ---
 
-# 🏗️ Project Structure
+# 📁 Project Structure
 
-```
-project/
+```text
+java-console-projects/
+
 │
-├── BarberPointsServicesTracker.java
-├── Cliente.java
-├── ServiceEvents.java
+├── recycling-tracker/
+│   ├── EcoPointsRecyclingTracker.java
+│   ├── Household.java
+│   └── RecyclingEvent.java
 │
-├── clients.ser
+├── barber-points-tracker/
+│   ├── BarberPointsServicesTracker.java
+│   ├── Cliente.java
+│   └── ServiceEvents.java
+│
+├── petcare-scheduler/
+│   ├── PetCareScheduler.java
+│   ├── Pet.java
+│   └── Appointment.java
 │
 └── README.md
 ```
 
 ---
 
-# ⚙️ How to Compile
-
-Make sure you have **Java installed**.
-
-Compile all classes:
+# ⚙️ Compile
 
 ```bash
-javac BarberPointsServicesTracker.java Cliente.java ServiceEvents.java
+javac *.java
 ```
 
 ---
 
-# ▶️ How to Run
+# ▶️ Run
 
 ```bash
-java BarberPointsServicesTracker
+java MainClassName
+```
+
+Example:
+
+```bash
+java PetCareScheduler
 ```
 
 ---
 
-# 💾 Data Storage
+# 🚀 Future Improvements
 
-The system automatically saves client data to:
+Potential enhancements for these systems:
 
-```
-clients.ser
-```
-
-If the file does not exist, the system starts with empty data.
-
----
-
-# 🧩 Example Client Data
-
-```
-Client ID: C001
-Name: Juan
-Address: Asunción
-Join Date: 2026-03-10
-Total Services: 4
-Total Points: 32
-```
-
----
-
-# 🔄 Refactoring Demonstration
-
-One of the key goals of this project was to show how **software architecture can be reused across domains**.
-
-| Recycling System | Barber System    |
-| ---------------- | ---------------- |
-| Household        | Cliente          |
-| RecyclingEvent   | ServiceEvents    |
-| Material Type    | Service Name     |
-| Weight           | Service Quantity |
-| Eco Points       | Barber Points    |
-
-This demonstrates how **core logic can be adapted without rewriting the entire system**.
-
----
-
-# 🚀 Possible Improvements
-
-Future enhancements could include:
-
-* Adding more services
-* Loyalty rewards system
-* Client search by name
+* Graphical interface (JavaFX)
+* REST API backend
+* Database integration
+* User authentication
 * Service pricing and revenue tracking
-* Sorting clients by points
-* Using enums for service types
-* Storing data in JSON or databases
-* Creating a graphical interface (GUI)
-* Building a REST API
+* Loyalty rewards system
+* Automated reminders for appointments
 
 ---
 
-# 🎯 Learning Outcome
+# 🎓 Skills Demonstrated
 
-Through this project I practiced:
+Through these projects I practiced:
 
-* Refactoring existing code
-* Designing object-oriented systems
-* Implementing collections and data structures
-* Handling user input safely
-* Persisting application data
-* Generating reports from aggregated data
+✔ Object-Oriented Programming
+✔ System refactoring
+✔ Input validation and exception handling
+✔ Java collections framework
+✔ File persistence
+✔ Console application design
+✔ Report generation logic
 
 ---
 
 # 👨‍💻 Author
 
-José Gómez
+**José Gómez**
 
 Engineering Informatics Student
-Passionate about software development, backend systems, and automation.
+Interested in:
+
+* Backend development
+* Software architecture
+* Automation
+* System design
+
+---
+
+⭐ If you found this project useful or interesting, feel free to fork or contribute.
+
+---
+# 📄 License
