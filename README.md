@@ -125,15 +125,6 @@ This project was developed as a **graded assignment** to demonstrate mastery of 
 
 ---
 
-## Assignment Evaluation
-
-| Property      | Value             |
-| ------------- | ----------------- |
-| Type          | Graded assignment |
-| Passing grade | 70%               |
-| Attempts      | Unlimited         |
-| Time limit    | None              |
-
 ---
 
 # 🐾 System Overview
